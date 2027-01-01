@@ -1,6 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dev Panchal — Digital Marketing Executive | Portfolio</title><meta name="description" content="Dev Panchal: Digital Marketing Executive. SEO, analytics, paid media, and web development. Explore measurable results and selected projects."><meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="style.css"><script defer src="app.js?v=smooth-4"></script></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dev Panchal — Digital Marketing Executive | Portfolio</title><meta name="description" content="Dev Panchal: Digital Marketing Executive. SEO, analytics, paid media, and web development. Explore measurable results and selected projects."><meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="style.css"><script defer src="app.js?v=smooth-4"></script><style>
+/* Results: editorial hero metric and balanced supporting grid. */
+#results .results-hybrid{max-width:1030px}
+#results .hybrid-grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);margin:clamp(18px,3vh,32px) 0 clamp(15px,2.5vh,25px);border-block:1px solid var(--rule)}
+#results .hybrid-hero,#results .hybrid-metric{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;transition:color .18s}
+#results .hybrid-hero{border-right:1px solid var(--rule);padding:clamp(14px,2.5vh,25px) clamp(20px,4vw,45px) clamp(14px,2.5vh,25px) 0}
+#results .hybrid-label{display:block;font-size:14px;color:var(--grey);line-height:1.35}
+#results .hybrid-primary{display:block;font-size:clamp(74px,min(13vw,17vh),166px);letter-spacing:-.085em;font-weight:400;line-height:.95;white-space:nowrap;margin:9px 0}
+#results .hybrid-primary span{font-size:.67em;vertical-align:top;line-height:1.3;margin-left:.02em}
+#results .hybrid-description{font-size:clamp(16px,1.7vw,22px);letter-spacing:-.03em;line-height:1.25;margin-bottom:clamp(12px,2vh,20px)}
+#results .hybrid-comparison{font-size:clamp(23px,2.8vw,36px);line-height:1.15;letter-spacing:-.045em;white-space:nowrap}
+#results .hybrid-comparison span{color:#999;font-size:.8em;margin:0 4px}
+#results .hybrid-hero .bar-pair{margin-top:8px}
+#results .hybrid-hint{font-size:13px;color:var(--grey);line-height:1.3;margin-top:7px}
+#results .hybrid-support{display:grid;grid-template-rows:1fr 1fr;padding-left:clamp(20px,3.5vw,36px);min-width:0}
+#results .hybrid-metric{justify-content:center;padding:12px 0;gap:5px}
+#results .hybrid-metric+.hybrid-metric{border-top:1px solid var(--rule)}
+#results .hybrid-secondary{font-size:clamp(42px,min(6vw,9vh),77px);letter-spacing:-.075em;line-height:1;font-weight:400;white-space:nowrap}
+#results .hybrid-secondary span{font-size:.8em}
+#results .hybrid-detail{font-size:16px;line-height:1.3}
+#results .hybrid-metric .hybrid-hint{margin-top:0}
+#results .hybrid-project{width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.8fr) auto;gap:clamp(12px,2vw,24px);align-items:center;text-align:left;padding:clamp(12px,2vh,19px) clamp(12px,2vw,22px);background:#f4f4f4;border-radius:3px;transition:background .18s}
+#results .hybrid-project-name{display:grid;gap:4px}
+#results .hybrid-project-name>strong{font-size:clamp(17px,1.8vw,22px);font-weight:400;letter-spacing:-.035em;line-height:1.2}
+#results .hybrid-project-stat{display:grid;gap:2px;border-left:1px solid #d5d5d5;padding-left:clamp(10px,1.8vw,20px)}
+#results .hybrid-project-stat strong{font-size:clamp(27px,3vw,38px);line-height:1.1;letter-spacing:-.06em;font-weight:400;white-space:nowrap}
+#results .hybrid-project-stat>span{font-size:13px;color:#555;line-height:1.25}
+#results .hybrid-project-link{font-size:13px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#results .hybrid-hero:hover,#results .hybrid-metric:hover{color:#555}
+#results .hybrid-project:hover{background:#ebebeb}
+#results .results-hybrid .fine{margin-top:13px!important;line-height:1.4}
+@media(max-width:750px){
+ #results .hybrid-grid{margin:14px 0;grid-template-columns:1fr}
+ #results .hybrid-hero{border-right:0;padding:12px 0}
+ #results .hybrid-primary{font-size:clamp(74px,18vw,106px);margin:5px 0}
+ #results .hybrid-description{margin-bottom:10px}
+ #results .hybrid-support{grid-template-columns:1fr 1fr;grid-template-rows:auto;border-top:1px solid var(--rule);padding-left:0}
+ #results .hybrid-metric{padding:10px 10px 10px 0;gap:4px}
+ #results .hybrid-metric+.hybrid-metric{border-top:0;border-left:1px solid var(--rule);padding-left:12px}
+ #results .hybrid-secondary{font-size:clamp(36px,9vw,50px)}
+ #results .hybrid-label,#results .hybrid-hint{font-size:12px}
+ #results .hybrid-detail{font-size:13px}
+ #results .hybrid-project{grid-template-columns:1fr 1fr;gap:9px;padding:12px}
+ #results .hybrid-project-name,#results .hybrid-project-link{grid-column:1/-1}
+ #results .hybrid-project-stat{padding-left:0;border-left:0}
+ #results .hybrid-project-stat strong{font-size:26px}
+ #results .hybrid-project-stat>span,#results .hybrid-project-link{font-size:12px}
+ #results .results-hybrid .fine{font-size:12px;margin-top:9px!important}
+}
+@media(min-width:751px) and (max-height:690px){
+ #results .hybrid-grid{margin:14px 0 12px}
+ #results .hybrid-hero{padding-block:10px}
+ #results .hybrid-primary{font-size:clamp(65px,15vh,105px);margin:5px 0}
+ #results .hybrid-description{margin-bottom:9px}
+ #results .hybrid-metric{padding-block:8px;gap:4px}
+ #results .hybrid-secondary{font-size:clamp(38px,8vh,56px)}
+ #results .hybrid-project{padding-block:10px}
+ #results .results-hybrid .fine{margin-top:8px!important}
+}
+</style></head>
 <body>
 <a href="#about" class="skip">Skip to content</a>
 <div id="scroll-space" aria-hidden="true"></div>
@@ -41,19 +100,36 @@
    </div>
   </section>
   <section class="scene" id="results" data-stage="2" aria-labelledby="results-heading">
-   <div class="results core">
-    <h2 id="results-heading" data-flow>What changed.</h2>
+   <div class="results core results-hybrid">
+    <h2 id="results-heading" data-flow>Growth in numbers.</h2>
     <p class="lead-small"><span data-shared="seo-to">SEO</span> performance across six brands in education, healthcare and IT.</p>
-    <div class="numbers">
-     <button class="stat" data-case="0" aria-label="Organic clicks grew from 1,500 to over 2,000. View case study">
-      <span class="stat-name">Organic clicks</span><strong>1,500 <span class="thin">→</span> 2,000+</strong><span class="bar-pair"><i style="--width:75%"></i><i style="--width:100%"></i></span><span class="stat-hint">+33% or more · Keyword research and on-page SEO</span>
+    <div class="hybrid-grid">
+     <button class="hybrid-hero" data-case="0" aria-label="Search impressions grew 150 percent or more, from 100K to 250K plus. View case study">
+      <span class="hybrid-label">Search impressions</span>
+      <strong class="hybrid-primary">150%<span>+</span></strong>
+      <span class="hybrid-description">Growth in organic search visibility</span>
+      <span class="hybrid-comparison">100K <span>→</span> 250K+</span>
+      <span class="bar-pair" aria-hidden="true"><i style="--width:40%"></i><i style="--width:100%"></i></span>
+      <span class="hybrid-hint">Technical SEO · Content optimization</span>
      </button>
-     <button class="stat" data-case="0" aria-label="Impressions grew from 100K to over 250K. View case study">
-      <span class="stat-name">Impressions</span><strong>100K <span class="thin">→</span> 250K+</strong><span class="bar-pair"><i style="--width:40%"></i><i style="--width:100%"></i></span><span class="stat-hint">+150% or more · Technical SEO and content optimization</span>
-     </button>
-     <button class="stat keyword-stat" data-case="0" aria-label="More than 62 first-page keywords. View case study"><strong data-shared="metric-from">62+</strong><span>Google first-page keywords</span></button>
+     <div class="hybrid-support">
+      <button class="hybrid-metric" data-case="0" aria-label="Organic clicks grew 33 percent or more, from 1,500 to 2,000 plus. View case study">
+       <span class="hybrid-label">Organic clicks</span><strong class="hybrid-secondary">33%<span>+</span></strong>
+       <span class="hybrid-detail">1,500 → 2,000+</span><span class="hybrid-hint">Keyword research · On-page SEO</span>
+      </button>
+      <button class="hybrid-metric" data-case="0" aria-label="More than 62 Google first-page keywords. View case study">
+       <span class="hybrid-label">First-page rankings</span><strong class="hybrid-secondary" data-shared="metric-from">62+</strong>
+       <span class="hybrid-detail">Google first-page keywords</span>
+      </button>
+     </div>
     </div>
-    <button class="result-secondary" data-case="2"><strong>1.48K clicks</strong><span>163K impressions in the first 28 days · My MBBS Admission</span></button><p class="fine" data-flow>Results reported in my résumé. Select a result to explore the work behind it; the 28-day period applies only to My MBBS Admission.</p>
+    <button class="hybrid-project" data-case="2" aria-label="My MBBS Admission: 1.48K organic clicks and 163K impressions in the first 28 days. View case study">
+     <span class="hybrid-project-name"><span class="hybrid-label">Project highlight · First 28 days</span><strong>My MBBS Admission</strong></span>
+     <span class="hybrid-project-stat"><strong>1.48K</strong><span>Organic clicks</span></span>
+     <span class="hybrid-project-stat"><strong>163K</strong><span>Impressions</span></span>
+     <span class="hybrid-project-link">View case study ↗</span>
+    </button>
+    <p class="fine" data-flow>Results reported in my résumé. The 28-day period applies only to My MBBS Admission.</p>
    </div>
   </section>
   <section class="scene" id="work" data-stage="3" aria-labelledby="work-heading">
