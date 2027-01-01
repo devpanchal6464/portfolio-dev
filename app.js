@@ -2,7 +2,7 @@
 const scenes=[...document.querySelectorAll('[data-stage]')], names=['About','Experience','Results','Selected work','Expertise','Contact'], label=document.getElementById('section-label'), progress=document.getElementById('progress-fill'), hint=document.getElementById('scroll-hint'), folio=document.getElementById('folio'), reduce=matchMedia('(prefers-reduced-motion: reduce)'), contents=document.getElementById('contents'), menu=document.getElementById('menu-toggle'), panel=document.getElementById('project-panel'), work=document.querySelector('.work'), skillInfo=document.getElementById('skill-info'), transit=document.getElementById('transit');
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=x=>{x=clamp(x);return x*x*(3-2*x)}, mix=(a,b,t)=>a+(b-a)*t;
 let current=-1,position=0,target=0,frame=0,selected=0,activeSkill=0,measureDirty=true,rects=[],motion=null,queuedTarget=null;
-const TRANSITION_MS=540;
+const TRANSITION_MS=420;
 const TRAVEL=22;
 document.documentElement.classList.add("deck-mode");
 const projects=[
@@ -95,7 +95,7 @@ const sceneStates=scenes.map(()=>({visible:false,active:null,opacity:-1,offset:0
 progress.style.width='100%';
 progress.style.transform='scaleX(0)';
 function animateContent(el){
- if(!reduce.matches&&el)el.animate([{opacity:.55,transform:'translate3d(0,6px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:280,easing:'cubic-bezier(.2,.75,.25,1)'});
+ if(!reduce.matches&&el)el.animate([{opacity:.55,transform:'translate3d(0,6px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:220,easing:'cubic-bezier(.2,.75,.25,1)'});
 }
 const pairs=[['role-from','role-to',0,'Digital Marketing Executive'],['seo-from','seo-to',1,'SEO'],['metric-from','metric-to',2,'62+'],['work-seo','skills-seo',3,'SEO']].map(([from,to,stage,text])=>{const actor=document.createElement('span');actor.className='actor shared';actor.textContent=text;transit.append(actor);return{from,to,stage,actor,a:null,b:null}});
 function metricHTML(p){return p.metrics.length?'<div class="pm">'+p.metrics.map(([v,l])=>'<div><strong'+(p===projects[0]&&v==='62+'?' data-shared="metric-to"':'')+'>'+v+'</strong><span>'+l+'</span></div>').join('')+'</div>':''}
