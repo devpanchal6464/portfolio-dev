@@ -264,3 +264,25 @@ html.deck-mode,html.deck-mode body{height:100%;overflow:hidden;overscroll-behavi
  .media-caption{font-size:12px}
 }
 @media(max-height:730px){.hero-actions{margin-top:12px}.intro .location{margin-top:10px}}
+
+/* About and Results are self-contained slides. Do not let decorative
+   desktop padding create a scroll range; keep genuine overflow accessible. */
+.deck-mode #about,.deck-mode #results{
+ align-items:safe center;
+ padding-block:clamp(8px,calc(4vh - 20px),24px);
+}
+@media(min-width:751px) and (max-height:690px){
+ .intro h1{font-size:clamp(38px,5vw,64px)}
+ .hero-role{font-size:clamp(22px,2.7vw,34px)}
+ .hero-specialties{margin-top:7px!important}
+ .hero-proof{margin-top:15px;padding-top:10px}
+ .hero-actions{margin-top:9px}
+ .intro .location{margin-top:8px}
+ .results .numbers{margin-top:14px;row-gap:10px}
+ .results .stat:not(.keyword-stat){gap:5px;padding-bottom:8px}
+ .result-secondary{margin-top:10px;padding-block:9px}
+ .results .fine{margin-top:10px!important}
+}
+@media(max-width:750px){
+ .deck-mode #about,.deck-mode #results{padding-block:12px}
+}
