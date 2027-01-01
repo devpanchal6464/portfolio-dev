@@ -1,7 +1,7 @@
 'use strict';
-const scenes=[...document.querySelectorAll('[data-stage]')], names=['About','Experience','Results','Selected work','Expertise','Contact'], label=document.getElementById('section-label'), progress=document.getElementById('progress-fill'), hint=document.getElementById('scroll-hint'), folio=document.getElementById('folio'), reduce=matchMedia('(prefers-reduced-motion: reduce)'), contents=document.getElementById('contents'), menu=document.getElementById('menu-toggle'), panel=document.getElementById('project-panel'), work=document.querySelector('.work'), skillInfo=document.getElementById('skill-info'), transit=document.getElementById('transit');
+const scenes=[...document.querySelectorAll('[data-stage]')], names=['About','Experience','Results','Selected work','Expertise','Contact'], label=document.getElementById('section-label'), progress=document.getElementById('progress-fill'), hint=document.getElementById('scroll-hint'), folio=document.getElementById('folio'), reduce=matchMedia('(prefers-reduced-motion: reduce)'), contents=document.getElementById('contents'), menu=document.getElementById('menu-toggle'), panel=document.getElementById('project-panel'), work=document.querySelector('.work'), skillInfo=document.getElementById('skill-info');
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=x=>{x=clamp(x);return x*x*(3-2*x)}, mix=(a,b,t)=>a+(b-a)*t;
-let current=-1,position=0,target=0,frame=0,selected=0,activeSkill=0,measureDirty=true,rects=[],motion=null,queuedTarget=null;
+let current=-1,position=0,target=0,frame=0,selected=0,activeSkill=0,motion=null,queuedTarget=null;
 const TRANSITION_MS=350;
 const TRAVEL=22;
 document.documentElement.classList.add("deck-mode");
@@ -97,14 +97,13 @@ progress.style.transform='scaleX(0)';
 function animateContent(el){
  if(!reduce.matches&&el)el.animate([{opacity:.55,transform:'translate3d(0,6px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:190,easing:'cubic-bezier(.2,.75,.25,1)'});
 }
-const pairs=[['role-from','role-to',0,'Digital Marketing Executive'],['seo-from','seo-to',1,'SEO'],['metric-from','metric-to',2,'62+'],['work-seo','skills-seo',3,'SEO']].map(([from,to,stage,text])=>{const actor=document.createElement('span');actor.className='actor shared';actor.textContent=text;transit.append(actor);return{from,to,stage,actor,a:null,b:null}});
 function metricHTML(p){return p.metrics.length?'<div class="pm">'+p.metrics.map(([v,l])=>'<div><strong'+(p===projects[0]&&v==='62+'?' data-shared="metric-to"':'')+'>'+v+'</strong><span>'+l+'</span></div>').join('')+'</div>':''}
 function showProject(n){
  selected=n;const p=projects[n];work.classList.add('case-open');
  document.querySelectorAll('[data-select]').forEach(b=>{const a=Number(b.dataset.select)===n;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))});
  panel.innerHTML='<div class="project-content"><div class="client">'+p.client+'</div><h3>'+p.title+'</h3>'+metricHTML(p)+'<div class="case-outcome"><h4>Outcome</h4><p>'+p.results+'</p></div><div class="case-full"><h4>The challenge</h4><p>'+p.challenge+'</p><h4>My contribution</h4><ul>'+p.actions.map(a=>'<li>'+a+'</li>').join('')+'</ul></div></div>';
  addEvidence(n);
- panel.scrollTop=0;if(current===3&&!motion)animateContent(panel.firstElementChild);measureDirty=true;schedule()
+ panel.scrollTop=0;if(current===3&&!motion)animateContent(panel.firstElementChild);schedule()
 }
 function showSkill(n){
  activeSkill=n;document.querySelectorAll('[data-skill]').forEach(b=>{let a=Number(b.dataset.skill)===n;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))});const skill=skills[n];
@@ -120,54 +119,12 @@ document.addEventListener('click',e=>{
  const skill=e.target.closest('[data-skill]');if(skill){showSkill(Number(skill.dataset.skill));return;}
  if(!contents.hidden&&!e.target.closest('#contents,#menu-toggle'))setMenu(false)
 });
-function measure(){
- const base=folio.getBoundingClientRect();
- rects=pairs.map(p=>{
-  p.a=document.querySelector('[data-shared="'+p.from+'"]');
-  p.b=document.querySelector('[data-shared="'+p.to+'"]');
-  return [p.a,p.b].map(el=>{
-   if(!el)return null;
-   const r=el.getBoundingClientRect(),style=getComputedStyle(el);
-   const scene=el.closest('[data-stage]'),idx=Number(scene.dataset.stage),offset=sceneStates[idx].offset;
-   const clip=el.closest('.project-panel,.skill-info')||scene, bounds=clip.getBoundingClientRect();
-   if(r.bottom<bounds.top||r.top>bounds.bottom||!r.width||!r.height)return null;
-   return {x:r.left-base.left,y:r.top-base.top-offset,w:r.width,h:r.height,size:parseFloat(style.fontSize),weight:style.fontWeight,space:style.letterSpacing,line:style.lineHeight};
-  });
- });
- measureDirty=false;
-}
-function actors(){
- const adjacent=motion&&Math.abs(motion.to-motion.from)===1;
- pairs.forEach((p,i)=>{
-  const pair=rects[i],matching=adjacent&&Math.min(motion.from,motion.to)===p.stage;
-  const local=matching?(motion.from===p.stage?motion.blend:1-motion.blend):0;
-  const alpha=matching&&!reduce.matches&&pair?.[0]&&pair?.[1]?ease(Math.min(local,1-local)/.13):0;
-  if(alpha>0.001){
-   const [a,b]=pair,t=local;
-   if(p.actor.style.display!=='block'||p.styleRect!==a){
-    p.actor.style.display='block';p.actor.style.left='0';p.actor.style.top='0';
-    p.actor.style.fontSize=a.size+'px';p.actor.style.fontWeight=a.weight;
-    p.actor.style.letterSpacing=a.space;p.actor.style.lineHeight=a.line;
-    p.actor.style.background='transparent';p.styleRect=a;
-   }
-   p.actor.style.opacity=String(alpha);
-   p.actor.style.transform='translate3d('+mix(a.x,b.x,t)+'px,'+mix(a.y,b.y,t)+'px,0) scale('+mix(1,b.w/a.w,t)+','+mix(1,b.h/a.h,t)+')';
-   if(p.a)p.a.style.opacity=String(1-alpha);
-   if(p.b)p.b.style.opacity=String(1-alpha);
-  }else if(p.actor.style.display!=='none'){
-   p.actor.style.display='none';
-   if(p.a)p.a.style.opacity='';
-   if(p.b)p.b.style.opacity='';
-  }
- });
-}
 function update(n){
  if(n===current)return;current=n;label.textContent=names[n];contents.querySelectorAll('[data-go]').forEach((b,i)=>i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
  hint.innerHTML=n===5?'End of portfolio':'Scroll to explore <span class="down" aria-hidden="true">↓</span>';
  const jump=document.getElementById('jump-work');jump.textContent=n===3?'Contact':'Selected work';jump.dataset.go=n===3?'5':'3';
 }
 function render(now){
- if(measureDirty)measure();
  const m=motion;
  let finished=false;
  if(m){
@@ -199,7 +156,6 @@ function render(now){
   if(state.visible!==visible){scene.style.visibility=visible?'visible':'hidden';state.visible=visible}
   if(state.active!==active){scene.classList.toggle('visible',active);scene.inert=!active;scene.setAttribute('aria-hidden',String(!active));state.active=active}
  });
- actors();
  progress.style.transform='scaleX('+position/(scenes.length-1)+')';
  if(m&&!finished){frame=requestAnimationFrame(render);return}
  motion=null;frame=0;
@@ -219,7 +175,7 @@ function go(n){
   }else queuedTarget=n;
   return;
  }
- const from=target;target=n;queuedTarget=null;measureDirty=true;
+ const from=target;target=n;queuedTarget=null;
  motion={from,to:n,startBlend:0,blend:0,start:performance.now(),duration:TRANSITION_MS};
  schedule();
 }
@@ -326,7 +282,7 @@ window.addEventListener('touchmove',e=>{
 },{passive:false});
 window.addEventListener('touchend',()=>{touch=null},{passive:true});
 window.addEventListener('touchcancel',()=>{touch=null},{passive:true});
-window.addEventListener('resize',()=>{measureDirty=true;schedule()});
+window.addEventListener('resize',()=>{schedule()});
 reduce.addEventListener('change',()=>{if(reduce.matches){position=target;motion=null;queuedTarget=null;}schedule()});
 window.addEventListener('keydown',e=>{
  if(mediaDialog.open)return;
