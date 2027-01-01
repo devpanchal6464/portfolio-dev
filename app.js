@@ -64,6 +64,20 @@ function openMedia(n,index,trigger){
 }
 function stepMedia(dir){const next=mediaIndex+dir;if(next>=0&&next<evidence[mediaProject].length){mediaIndex=next;renderMedia()}}
 mediaDialog.querySelector('.media-close').addEventListener('click',()=>mediaDialog.close());
+ // Native dialog backdrop events are retargeted to the dialog. Check its bounds
+ // so clicking padding or a thumbnail never dismisses the viewer.
+function onMediaBackdrop(e){
+ const r=mediaDialog.getBoundingClientRect();
+ return e.target===mediaDialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);
+}
+let backdropPressed=false;
+mediaDialog.addEventListener('pointerdown',e=>{backdropPressed=onMediaBackdrop(e)});
+mediaDialog.addEventListener('pointercancel',()=>{backdropPressed=false});
+mediaDialog.addEventListener('click',e=>{
+ const dismiss=backdropPressed&&onMediaBackdrop(e);
+ backdropPressed=false;
+ if(dismiss&&mediaDialog.open)mediaDialog.close();
+});
 mediaPrev.addEventListener('click',()=>stepMedia(-1));mediaNext.addEventListener('click',()=>stepMedia(1));
 mediaDialog.addEventListener('close',()=>{clearMedia();mediaPicker.replaceChildren();mediaTrigger?.focus({preventScroll:true});mediaTrigger=null});
 mediaDialog.addEventListener('keydown',e=>{if(e.target===mediaVideo)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();stepMedia(e.key==='ArrowLeft'?-1:1)}});
